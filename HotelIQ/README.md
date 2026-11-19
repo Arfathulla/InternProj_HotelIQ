@@ -1,39 +1,70 @@
-# HotelIQ — AI-Powered Hotel Intelligence & Recommendation
+<div align="center">
 
-<p align="center">
-  <strong>Predict hotel room prices · Explain predictions · Discover similar hotels</strong>
+# 🏨 HotelIQ
+
+### AI-Powered Hotel Intelligence & Recommendation
+
+**Predict hotel room prices. Understand the factors behind them. Discover similar hotels.**
+
+<p>
+  <img src="https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Backend-Flask-black?logo=flask" alt="Flask">
+  <img src="https://img.shields.io/badge/Machine%20Learning-scikit--learn-orange?logo=scikitlearn&logoColor=white" alt="scikit-learn">
+  <img src="https://img.shields.io/badge/Explainability-SHAP-6A5ACD" alt="SHAP">
+  <img src="https://img.shields.io/badge/Frontend-HTML%20%7C%20CSS%20%7C%20JavaScript-E34F26" alt="Frontend">
 </p>
 
-HotelIQ is a machine-learning web application concept for analyzing hotel information and estimating a hotel's nightly room price. It also presents similar hotels and a feature-influence visualization to help users understand the result.
+</div>
 
 ---
 
-## Screenshots
+## ✨ Project Overview
 
-### HotelIQ dashboard
+HotelIQ is a hotel intelligence web application designed to estimate a hotel's nightly room price using hotel-related information. Alongside the estimate, the dashboard displays similar hotels and a feature-influence chart to help users interpret the model's output.
 
-![HotelIQ dashboard]("Screenshots\Screenshot 2026-11-19 122507.png")
+The interface brings the analysis together in one dashboard: hotel inputs, predicted price, an estimated range, similar hotel results, feature influence, and model performance metrics.
 
-### SHAP feature influence
+## 🖥️ Application Preview
 
-![SHAP feature influence]("Screenshots\Screenshot 2026-11-19 122529.png")
+<div align="center">
+
+### Main Dashboard
+
+<img src="Dashboard.png" alt="HotelIQ full dashboard showing hotel inputs, predicted price, estimated range, similar hotels, SHAP chart and model metrics" width="100%">
+
+<sub>HotelIQ dashboard — complete analysis view</sub>
+
+<br><br>
+
+### SHAP Feature Influence
+
+<img src="SHAP.png" alt="Horizontal SHAP feature influence chart with positive and negative contributions" width="85%">
+
+<sub>Feature influence chart — green bars indicate positive contributions and red bars indicate negative contributions in the displayed explanation.</sub>
+
+</div>
+
+> **Screenshot note:** The images are stored in the `screenshots/` folder. Keep that folder beside this README when uploading the project to GitHub; otherwise, the preview images will not load.
 
 ---
+## 🚀 Key Features
 
-## Features
+| Feature | Description |
+|---|---|
+| 💰 Hotel Price Prediction | Estimates the nightly price from the submitted hotel details. |
+| 🏨 Similar Hotel Discovery | Displays a ranked list of similar hotels. |
+| 📊 Feature Influence | Visualizes how input features contribute to the displayed prediction. |
+| 📈 Model Evaluation | Shows regression metrics such as R², MAE, RMSE and MAPE. |
+| 🌐 Interactive Dashboard | Presents the analysis in a single web interface. |
 
-- **Hotel price prediction:** estimates a nightly room price from the supplied hotel details.
-- **Similar hotel recommendations:** displays hotels identified as similar to the entered hotel.
-- **Feature influence visualization:** displays positive and negative feature contributions in a horizontal chart.
-- **Model performance panel:** presents regression evaluation metrics.
-- **Interactive dashboard:** accepts hotel information and displays analysis results.
+## 🧾 Hotel Information Inputs
 
-## Input details shown in the dashboard
+The dashboard accepts the following information:
 
-| Input | Meaning |
+| Input | Description |
 |---|---|
 | Rating | Hotel rating |
-| Review Score | Review-based score |
+| Review Score | Review score |
 | Amenities | Number of amenities |
 | City Distance (km) | Distance from the city |
 | Airport Distance (km) | Distance from the airport |
@@ -41,54 +72,67 @@ HotelIQ is a machine-learning web application concept for analyzing hotel inform
 | Rooms | Number of rooms |
 | Season | Off-season, Shoulder, or Peak |
 
-## Technology stack
-
-The project architecture discussed for HotelIQ uses:
-
-- **Backend:** Python, Flask
-- **Machine learning / data:** Pandas, NumPy, scikit-learn
-- **Explainability:** SHAP
-- **Frontend:** HTML, CSS, JavaScript
-- **Visualization:** Chart.js
-- **Dataset:** CSV file (`hotels.csv`)
-
-> Verify the exact libraries and algorithms against your current `app.py` and `requirements.txt` before presenting this list as the final implementation stack.
-
-## How the application works
-
-1. The user enters hotel details in the dashboard.
-2. JavaScript collects the form values and sends them to the Flask API.
-3. The backend prepares the input in the format expected by the trained model.
-4. The machine-learning model estimates the room price.
-5. The application obtains similar hotels and feature-influence values.
-6. Flask returns the analysis as JSON.
-7. The frontend updates the price, confidence range, chart, recommendations, and performance metrics.
-
-## Model performance shown in the screenshot
-
-| Metric | Displayed value |
-|---|---:|
-| R² | 0.300 |
-| MAE | ₹1,561 |
-| RMSE | ₹1,893 |
-| MAPE | 12.42% |
-| Within ±20% | 83% |
-
-**Interpretation:** The displayed R² of 0.300 indicates that the model explains a limited share of the variation in the target values. The error metrics provide additional information, but the dashboard values alone are not enough to claim that the model is highly accurate. Explain how each metric was calculated and whether it was measured on a held-out test set.
-
-## API
-
-The frontend discussed for this project sends a `POST` request to:
+## 🧠 How It Works
 
 ```text
-/api/analyze
+        Hotel Details
+              │
+              ▼
+       Web Dashboard
+              │
+              ▼
+      JavaScript Request
+              │
+              ▼
+        Flask Backend
+              │
+       ┌──────┼───────────┐
+       ▼      ▼           ▼
+   Price   Similar     Feature
+ Prediction Hotels    Explanation
+       │      │           │
+       └──────┼───────────┘
+              ▼
+       JSON API Response
+              │
+              ▼
+     Interactive Dashboard
 ```
 
-with a JSON payload containing the hotel input fields. The exact request and response schema should be checked in the current `app.py` and `static/app.js`.
+1. A user enters hotel information.
+2. The frontend sends the values to the Flask API.
+3. The backend prepares the input for the model.
+4. The application generates the prediction and analysis outputs.
+5. The frontend displays the results and visualizations.
 
-## Project structure
+## 🛠️ Technology Stack
 
-A possible structure for the project is:
+- **Language:** Python
+- **Backend:** Flask
+- **Data processing:** Pandas, NumPy
+- **Machine learning:** scikit-learn
+- **Explainability:** SHAP
+- **Frontend:** HTML, CSS, JavaScript
+- **Charts:** Chart.js
+- **Data storage:** CSV dataset (`hotels.csv`)
+
+*Confirm the exact libraries and algorithms against the current source code and `requirements.txt` before treating this list as a definitive implementation inventory.*
+
+## 📊 Model Performance
+
+The dashboard screenshot displays these values:
+
+| Metric | Displayed result |
+|---|---:|
+| R² | `0.300` |
+| MAE | `₹1,561` |
+| RMSE | `₹1,893` |
+| MAPE | `12.42%` |
+| Within ±20% | `83%` |
+
+**How to interpret this:** an R² of 0.300 indicates limited explanatory power on the evaluated data. The other metrics describe different aspects of prediction error; they should be interpreted alongside the evaluation method and test-set details. Do not describe the model as highly accurate based on one metric alone.
+
+## 📁 Project Structure
 
 ```text
 HotelIQ/
@@ -100,27 +144,28 @@ HotelIQ/
 ├── static/
 │   ├── style.css
 │   └── app.js
+├── screenshots/
+│   ├── hoteliq-dashboard.png
+│   └── shap-feature-influence.png
 ├── requirements.txt
 └── README.md
 ```
 
-Adjust this tree to match the actual files in your repository.
+*Update this structure if your actual repository differs.*
 
-## Setup and run
+## ⚙️ Installation & Run
 
-Run commands from the directory that contains `app.py` and `requirements.txt`.
+Run these commands from the project directory containing `app.py` and `requirements.txt`.
 
-### 1. Create and activate a virtual environment
+### 1. Create a virtual environment
 
 **Windows PowerShell**
-
 ```powershell
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 ```
 
 **Linux / macOS**
-
 ```bash
 python3 -m venv venv
 source venv/bin/activate
@@ -133,36 +178,53 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 3. Start the application
+### 3. Run HotelIQ
 
 ```bash
 python app.py
 ```
 
-Open the local address printed by Flask in your browser (commonly `http://127.0.0.1:5000/`, if the app uses Flask's default development server settings).
+Open the local URL printed by Flask in your terminal. With the default Flask development-server configuration, it is commonly:
 
-## Important implementation checks
+```text
+http://127.0.0.1:5000/
+```
 
-Before submitting or demonstrating the project, verify:
+## 🔌 API Endpoint
 
-- The dataset source, number of records, target column, and feature columns.
-- Missing-value handling and categorical encoding.
-- That training and prediction use the same preprocessing steps.
-- That preprocessing is fitted only on training data to avoid data leakage.
-- The model type, hyperparameters, and train/test split used in the actual code.
-- How the 95% range is calculated; do not call it a statistically valid prediction interval unless the method supports that interpretation.
-- That the SHAP values correspond to the displayed prediction and model.
-- That the evaluation metrics are calculated on unseen test data.
+The frontend implementation discussed for this project uses:
 
-## Limitations and future improvements
+```http
+POST /api/analyze
+Content-Type: application/json
+```
 
-- Expand and validate the hotel dataset across more cities and seasons.
-- Evaluate the model with cross-validation and compare multiple regression algorithms.
-- Validate the uncertainty interval with an appropriate prediction-interval method.
-- Add data validation and clearer error handling.
-- Add filters such as city, budget, hotel category, and travel dates.
-- Periodically retrain the model as hotel prices and market conditions change.
+The exact request fields and response structure should be taken from the current `static/app.js` and `app.py` files.
+
+## 🔍 Before Your Final Demo
+
+- Verify the dataset source, number of rows, feature columns and target column.
+- Check how missing values and categorical features are handled.
+- Ensure training and prediction use the same preprocessing.
+- Confirm the model algorithm and hyperparameters in the actual code.
+- Verify that reported metrics are calculated on held-out data.
+- Confirm the method used to calculate the displayed 95% range.
+- Ensure the feature explanations correspond to the model and prediction shown.
+
+## 🔮 Future Enhancements
+
+- Add more hotel records and broader city coverage.
+- Compare additional regression models.
+- Improve uncertainty estimation and validation.
+- Add search filters for city, budget and hotel category.
+- Refresh the model as hotel pricing data changes.
 
 ---
 
-*This README describes the project design and the dashboard screenshots supplied for documentation. Confirm implementation-specific details against the current source code and dataset before final submission.*
+<div align="center">
+
+**HotelIQ — Turning hotel data into useful insights.**
+
+<sub>Project documentation and screenshots. Implementation details should be verified against the repository source code.</sub>
+
+</div>
