@@ -12,11 +12,11 @@ HotelIQ is a machine-learning web application concept for analyzing hotel inform
 
 ### HotelIQ dashboard
 
-![HotelIQ dashboard](screenshots/hoteliq-dashboard.png)
+![HotelIQ dashboard]("Screenshots\Screenshot 2026-11-19 122507.png")
 
 ### SHAP feature influence
 
-![SHAP feature influence](screenshots/shap-feature-influence.png)
+![SHAP feature influence]("Screenshots\Screenshot 2026-11-19 122529.png")
 
 ---
 
