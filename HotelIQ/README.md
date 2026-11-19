@@ -30,7 +30,7 @@ The interface brings the analysis together in one dashboard: hotel inputs, predi
 
 ### Main Dashboard
 
-<img src="Dashboard.png" alt="HotelIQ full dashboard showing hotel inputs, predicted price, estimated range, similar hotels, SHAP chart and model metrics" width="100%">
+<img src="Users\arfat\OneDrive\Desktop\Pictures\Screenshots\Screenshot 2026-11-19 122507.png" alt="HotelIQ full dashboard showing hotel inputs, predicted price, estimated range, similar hotels, SHAP chart and model metrics" width="100%">
 
 <sub>HotelIQ dashboard — complete analysis view</sub>
 
@@ -38,7 +38,7 @@ The interface brings the analysis together in one dashboard: hotel inputs, predi
 
 ### SHAP Feature Influence
 
-<img src="SHAP.png" alt="Horizontal SHAP feature influence chart with positive and negative contributions" width="85%">
+<img src="Users\arfat\OneDrive\Desktop\Pictures\Screenshots\Screenshot 2026-11-19 122529.png" alt="Horizontal SHAP feature influence chart with positive and negative contributions" width="85%">
 
 <sub>Feature influence chart — green bars indicate positive contributions and red bars indicate negative contributions in the displayed explanation.</sub>
 
