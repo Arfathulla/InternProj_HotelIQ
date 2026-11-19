@@ -24,28 +24,6 @@ HotelIQ is a hotel intelligence web application designed to estimate a hotel's n
 
 The interface brings the analysis together in one dashboard: hotel inputs, predicted price, an estimated range, similar hotel results, feature influence, and model performance metrics.
 
-## 🖥️ Application Preview
-
-<div align="center">
-
-### Main Dashboard
-
-<img src="Screenshot 2026-11-19 122507.png" alt="HotelIQ full dashboard showing hotel inputs, predicted price, estimated range, similar hotels, SHAP chart and model metrics" width="100%">
-
-<sub>HotelIQ dashboard — complete analysis view</sub>
-
-<br><br>
-
-### SHAP Feature Influence
-
-<img src="Screenshot 2026-11-19 122529.png" alt="Horizontal SHAP feature influence chart with positive and negative contributions" width="85%">
-
-<sub>Feature influence chart — green bars indicate positive contributions and red bars indicate negative contributions in the displayed explanation.</sub>
-
-</div>
-
-> **Screenshot note:** The images are stored in the `screenshots/` folder. Keep that folder beside this README when uploading the project to GitHub; otherwise, the preview images will not load.
-
 ---
 ## 🚀 Key Features
 
