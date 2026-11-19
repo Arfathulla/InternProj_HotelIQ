@@ -1,0 +1,4 @@
+# Optional: enables real TreeSHAP explanations.
+# HotelIQ has a built-in model-feature fallback so the app still runs if SHAP
+# cannot be imported on a Windows machine because of a local binary policy/DLL issue.
+shap>=0.46,<1

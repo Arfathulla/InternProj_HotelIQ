@@ -1,0 +1,561 @@
+/* =====================================
+   GLOBAL
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: Inter, Segoe UI, Arial, sans-serif;
+
+    color: #ffffff;
+
+    background:
+        radial-gradient(ellipse at 15% 15%,
+            rgba(181, 76, 255, 0.85), transparent 40%),
+
+        radial-gradient(ellipse at 85% 15%,
+            rgba(0, 190, 255, 0.75), transparent 40%),
+
+        radial-gradient(ellipse at 80% 85%,
+            rgba(255, 90, 180, 0.55), transparent 40%),
+
+        radial-gradient(ellipse at 15% 90%,
+            rgba(50, 75, 200, 0.7), transparent 45%),
+
+        linear-gradient(135deg,
+            #10143e,
+            #25205e,
+            #102c60);
+
+    background-attachment: fixed;
+}
+
+
+/* =====================================
+   HEADER
+===================================== */
+
+.topbar {
+    background: rgba(15, 20, 55, 0.48);
+
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+
+    color: white;
+
+    padding: 18px 5%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+
+    box-shadow: 0 8px 35px rgba(0,0,0,0.15);
+}
+
+.brand {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: #ffffff;
+
+    text-shadow: 0 0 20px rgba(255,255,255,0.25);
+}
+
+.sub {
+    opacity: 0.85;
+    font-size: 14px;
+    margin-top: 3px;
+    color: #e3e9ff;
+}
+
+.badge {
+    background: rgba(0, 255, 170, 0.15);
+    border: 1px solid rgba(100,255,200,0.45);
+
+    padding: 8px 14px;
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    color: #7dffcb;
+
+    backdrop-filter: blur(15px);
+
+    box-shadow: 0 0 20px rgba(0,255,170,0.12);
+}
+
+
+/* =====================================
+   MAIN CONTAINER
+===================================== */
+
+.wrap {
+    max-width: 1200px;
+    margin: 28px auto;
+    padding: 0 20px;
+    position: relative;
+}
+
+
+/* =====================================
+   GLASS CARDS
+===================================== */
+
+.card,
+.stat {
+    background: rgba(255,255,255,0.12);
+
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+
+    border: 1px solid rgba(255,255,255,0.30);
+
+    border-radius: 19px;
+
+    box-shadow:
+        0 8px 32px rgba(0,0,0,0.16),
+        inset 0 1px 1px rgba(255,255,255,0.35),
+        inset 0 -1px 1px rgba(255,255,255,0.08);
+
+    position: relative;
+    overflow: hidden;
+
+    transition: all 0.35s ease;
+}
+
+.card {
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.card::before,
+.stat::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 10%;
+
+    width: 80%;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.85),
+        transparent
+    );
+
+    pointer-events: none;
+}
+
+.card:hover,
+.stat:hover {
+    background: rgba(255,255,255,0.17);
+
+    border-color: rgba(255,255,255,0.48);
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,0.22),
+        0 0 25px rgba(140,160,255,0.10),
+        inset 0 1px 1px rgba(255,255,255,0.4);
+}
+
+
+/* =====================================
+   HEADINGS
+===================================== */
+
+h2 {
+    margin: 0 0 16px;
+    font-size: 19px;
+    color: #ffffff;
+    font-weight: 800;
+
+    text-shadow: 0 2px 12px rgba(255,255,255,0.12);
+}
+
+
+/* =====================================
+   INPUT GRID
+===================================== */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.grid label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #e2eaff;
+}
+
+.grid input,
+.grid select {
+    display: block;
+    width: 100%;
+
+    margin-top: 7px;
+    padding: 11px 12px;
+
+    border: 1px solid rgba(255,255,255,0.30);
+    border-radius: 10px;
+
+    background: rgba(255,255,255,0.13);
+
+    backdrop-filter: blur(15px);
+
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+
+    outline: none;
+
+    transition: all 0.3s ease;
+
+    box-shadow: inset 0 1px 3px rgba(255,255,255,0.08);
+}
+
+.grid input:hover,
+.grid select:hover {
+    background: rgba(255,255,255,0.20);
+    border-color: rgba(255,255,255,0.5);
+}
+
+.grid input:focus,
+.grid select:focus {
+    background: rgba(255,255,255,0.20);
+    border-color: #70dfff;
+
+    box-shadow:
+        0 0 0 3px rgba(70,190,255,0.15),
+        0 0 18px rgba(70,190,255,0.18);
+}
+
+.grid input::placeholder {
+    color: rgba(255,255,255,0.55);
+}
+
+.grid select option {
+    background: #24245e;
+    color: white;
+}
+
+
+/* =====================================
+   BUTTON
+===================================== */
+
+button {
+    width: 100%;
+
+    margin-top: 18px;
+    padding: 14px;
+
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 11px;
+
+    background: linear-gradient(
+        110deg,
+        #4776f5,
+        #8b5cf6,
+        #c05be9
+    );
+
+    color: #ffffff;
+
+    font-weight: 800;
+    letter-spacing: 0.3px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 25px rgba(100,100,255,0.30),
+        inset 0 1px 1px rgba(255,255,255,0.4);
+
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+
+    background: linear-gradient(
+        110deg,
+        #568aff,
+        #a06aff,
+        #db70f5
+    );
+
+    box-shadow:
+        0 10px 30px rgba(130,100,255,0.45),
+        0 0 20px rgba(120,150,255,0.2);
+}
+
+button:active {
+    transform: scale(0.99);
+}
+
+button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+}
+
+
+/* =====================================
+   STATISTICS
+===================================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.stat {
+    padding: 20px;
+}
+
+.stat span,
+.stat small {
+    display: block;
+    color: #d3ddf8;
+}
+
+.stat strong {
+    display: block;
+
+    font-size: 24px;
+    color: #75e1ff;
+
+    margin: 7px 0;
+    font-weight: 900;
+
+    text-shadow: 0 0 18px rgba(1, 33, 44, 0.438);
+}
+
+
+/* =====================================
+   SHAP AND SIMILAR HOTELS
+===================================== */
+
+.two {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.15fr)
+        minmax(0, 0.85fr);
+
+    gap: 20px;
+}
+
+.chartbox {
+    height: 330px;
+    position: relative;
+}
+
+
+/* =====================================
+   SIMILAR HOTELS
+===================================== */
+
+.similar-row {
+    padding: 13px 8px;
+
+    border-bottom: 1px solid rgba(18, 208, 255, 0.897);
+
+    display: flex;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    transition: all 0.25s ease;
+    border-radius: 8px;
+}
+
+.similar-row:hover {
+    background: rgba(22, 145, 247, 0.623);
+    padding-left: 14px;
+}
+
+.similar-row:last-child {
+    border-bottom: 0;
+}
+
+.hotel {
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.meta {
+    font-size: 14px;
+    color: #c1cfee;
+    margin-top: 4px;
+}
+
+.money {
+    font-weight: 900;
+    color: #77e5ff;
+    white-space: nowrap;
+
+    text-shadow: 0 0 12px rgba(10, 197, 243, 0.767);
+}
+
+
+/* =====================================
+   MODEL PERFORMANCE
+===================================== */
+
+.metrics {
+    display: grid;
+
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.metrics div {
+    padding: 15px 10px;
+
+    background: rgba(255,255,255,0.14);
+
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 13px;
+
+    text-align: center;
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,0.2),
+        0 5px 15px rgba(0,0,0,0.08);
+
+    transition: all 0.3s ease;
+}
+
+.metrics div:hover {
+    background: rgba(18, 148, 235, 0.829);
+
+    transform: translateY(-4px);
+
+    border-color: rgba(255,255,255,0.5);
+}
+
+.metrics b {
+    display: block;
+
+    font-size: 21px;
+    color: #76e0ff;
+
+    font-weight: 900;
+
+    text-shadow: 0 0 15px rgba(70,210,255,0.2);
+}
+
+.metrics span {
+    font-size: 11px;
+    color: #d1def7;
+}
+
+
+/* =====================================
+   TEXT AND ERROR
+===================================== */
+
+.muted {
+    font-size: 12px;
+    color: #c3d1ed;
+}
+
+.error {
+    margin-top: 12px;
+
+    background: rgba(255,70,90,0.16);
+
+    border: 1px solid rgba(255,120,140,0.4);
+
+    color: #ffd0d9;
+
+    padding: 12px;
+    border-radius: 10px;
+
+    backdrop-filter: blur(15px);
+}
+
+
+/* =====================================
+   HIDE RESULTS INITIALLY
+===================================== */
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media(max-width:850px) {
+
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .two {
+        grid-template-columns: 1fr;
+    }
+
+    .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:500px) {
+
+    .topbar {
+        padding: 15px 4%;
+    }
+
+    .brand {
+        font-size: 24px;
+    }
+
+    .sub {
+        font-size: 11px;
+    }
+
+    .wrap {
+        padding: 0 12px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .stat strong {
+        font-size: 23px;
+    }
+}

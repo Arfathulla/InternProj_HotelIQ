@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HotelIQ — AI Hotel Intelligence</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <div>
+        <div class="brand">HotelIQ</div>
+        <div class="sub">AI-Powered Hotel Intelligence & Recommendation</div>
+    </div>
+
+    <span class="badge">LIVE MODEL</span>
+
+</header>
+
+
+<main class="wrap">
+
+    <!-- HOTEL INPUT SECTION -->
+
+    <section class="card input-card">
+
+        <h2>Hotel Information</h2>
+
+        <div class="grid">
+
+            <label>
+                Rating
+                <input id="rating" type="number"
+                       min="1" max="5" step="0.1" value="4.5">
+            </label>
+
+            <label>
+                Review Score
+                <input id="review_score" type="number"
+                       min="0" max="10" step="0.1" value="8.7">
+            </label>
+
+            <label>
+                Amenities
+                <input id="amenities_count" type="number"
+                       min="0" value="12">
+            </label>
+
+            <label>
+                City Distance (km)
+                <input id="distance_city_km" type="number"
+                       min="0" step="0.1" value="2.8">
+            </label>
+
+            <label>
+                Airport Distance (km)
+                <input id="distance_airport_km" type="number"
+                       min="0" step="0.1" value="8">
+            </label>
+
+            <label>
+                Category
+                <input id="hotel_category" type="number"
+                       min="1" max="5" value="5">
+            </label>
+
+            <label>
+                Rooms
+                <input id="rooms" type="number"
+                       min="1" value="150">
+            </label>
+
+            <label>
+                Season
+
+                <select id="season">
+                    <option>Off-season</option>
+                    <option selected>Shoulder</option>
+                    <option>Peak</option>
+                </select>
+
+            </label>
+
+        </div>
+
+        <button id="analyze" type="button">
+            Analyze Hotel
+        </button>
+
+        <div id="error" class="error hidden" role="alert"></div>
+
+    </section>
+
+
+    <!-- PREDICTION STATISTICS -->
+
+    <section class="stats hidden" id="stats">
+
+        <div class="stat">
+            <span>Predicted Price</span>
+            <strong id="price">—</strong>
+            <small>per night</small>
+        </div>
+
+        <div class="stat">
+            <span>95% Confidence Interval</span>
+            <strong id="ci">—</strong>
+            <small>estimated range</small>
+        </div>
+
+        <div class="stat">
+            <span>Similar Hotels</span>
+            <strong id="similarCount">5</strong>
+            <small>KNN results</small>
+        </div>
+
+    </section>
+
+
+    <!-- SHAP AND SIMILAR HOTELS -->
+
+    <section class="two hidden" id="analysisResults">
+
+        <div class="card">
+
+            <h2>SHAP / Feature Influence</h2>
+
+            <div class="chartbox">
+                <canvas id="shapChart"></canvas>
+            </div>
+
+            <p id="method" class="muted">
+                Run an analysis to generate explanations.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>Similar Hotels</h2>
+
+            <div id="similar" class="similar"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MODEL PERFORMANCE -->
+
+    <section class="card hidden" id="performance">
+
+        <h2>Model Performance</h2>
+
+        <div class="metrics">
+
+            <div>
+                <b id="r2">—</b>
+                <span>R²</span>
+            </div>
+
+            <div>
+                <b id="mae">—</b>
+                <span>MAE</span>
+            </div>
+
+            <div>
+                <b id="rmse">—</b>
+                <span>RMSE</span>
+            </div>
+
+            <div>
+                <b id="mape">—</b>
+                <span>MAPE</span>
+            </div>
+
+            <div>
+                <b id="within">—</b>
+                <span>Within ±20%</span>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+
+</body>
+</html>
